@@ -1,17 +1,18 @@
-s = "abc234hgt567"
-digits = []
-# extract digits
-for ch in s:
-    if ch.isdigit():
-        digits.append(int(ch))
-# remove duplicates
-unique = set(digits)
-# sort in descending order
-desc_order = sorted(unique, reverse = True)
-# find the second largest number
-if len(desc_order) >= 2:
-    print(desc_order[1])
-else:
-    print(desc_order[-1])
+s = "abc2234hgt56677"
 
+class Solution:
+    def secondLargest(self, s: str) -> int:
+        digits = []
+        for ch in s:
+            if ch.isdigit():
+                digits.append(int(ch))
+        unique_digits = list(set(digits))
+        if len(unique_digits) < 2:
+            return -1
+        unique_digits.sort(reverse=True)
+        return unique_digits[1] 
+
+obj = Solution()
+result = obj.secondLargest("abc2234hgt56677")
+print(result)
 
